@@ -1,0 +1,271 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import StickyCall from "../components/StickyCall.astro";
+import Icons from "../components/Icons.astro";
+import fontDisplay from "../assets/fonts/geologica-cyrillic-crsv-normal.woff2?url";
+import "../styles/home.css";
+import { phones, email, address, hours, mapUrl, houses, houseMeta, housePrice, rooms, reviews, FUTURE_NOTE } from "../data/content";
+
+import heroImg from "../assets/img/hero.webp";
+import house1 from "../assets/img/house-1.webp";
+import house2 from "../assets/img/house-2.webp";
+import house3 from "../assets/img/house-3.webp";
+import room1 from "../assets/img/room-1.webp";
+import room2 from "../assets/img/room-2.webp";
+import room3 from "../assets/img/room-3.webp";
+import room4 from "../assets/img/room-4.webp";
+import room5 from "../assets/img/room-5.webp";
+import room6 from "../assets/img/room-6.webp";
+import banyaImg from "../assets/img/banya.webp";
+import riverDay from "../assets/img/river-2.webp";
+import riverNight from "../assets/img/river.webp";
+import territory from "../assets/img/territory.webp";
+import contactsImg from "../assets/img/contacts.webp";
+
+const houseImgs = [house1, house2, house3];
+const roomImgs = [room1, room2, room3, room4, room5, room6];
+
+const title = "Відпочинок на Десні під Києвом | Гостьовий дім «Причал»";
+const description = "Будинки й номери Люкс у Хотянівці, 15 км від Києва: лазня на дровах з басейном, альтанка з мангалом, пляж за 100 м, рибалка з човном. Бронювання за телефоном.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: "Гостьовий дім «Причал»",
+  description,
+  telephone: phones.map((p) => p.tel),
+  email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вулиця Київська, 48",
+    addressLocality: "Хотянівка",
+    addressRegion: "Київська область",
+    postalCode: "07363",
+    addressCountry: "UA",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 50.5882676, longitude: 30.5770704 },
+  openingHours: "Mo-Su 07:00-22:00",
+  priceRange: "UAH 3300-5000",
+  sameAs: [
+    "https://www.instagram.com/prichaldomcomua/",
+    "https://www.facebook.com/profile.php?id=61589620711859",
+    "https://www.tiktok.com/@prichaldomcomua",
+    "https://www.youtube.com/@prichaldomcomua",
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#EEF2F3" />
+    <script type="application/ld+json" data-rec="SEO-R004" set:html={JSON.stringify(schema)} />
+  </Fragment>
+
+  <Header slot="header" />
+
+  <!-- 1. HERO -->
+  <Section id="hero" class="hero" rec="G-R001">
+    <div class="hero__inner">
+      <h1 class="hero__title" data-rec="SEO-R001">Відпочинок на Десні за&nbsp;20&nbsp;хвилин від&nbsp;метро</h1>
+      <div class="hero__lead" data-rec="G-R004">
+        <p class="hero__text">Будинки й номери Люкс у Хотянівці, 15 км від Києва: лазня на дровах, альтанка з мангалом, пляж за 100 м.</p>
+        <a class="btn btn--lg" href={`tel:${phones[0].tel}`}>Зателефонувати</a>
+        <p class="hero__more">
+          <span>Другий номер: <a class="link" href={`tel:${phones[1].tel}`}>{phones[1].label}</a></span>
+          <a class="link" href={`mailto:${email}`}>Написати на e-mail</a>
+        </p>
+      </div>
+      <figure class="hero__figure" data-rec="SEO-R003">
+        <Image src={heroImg} alt="Берег Десни: пісок, спокійна вода й сонце над лісом" width={960} height={1280} widths={[480, 720, 960]} sizes="(min-width: 1024px) 66vw, 100vw" loading="eager" fetchpriority="high" class="hero__img" />
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 2. HOUSES: три будинки — три картини -->
+  <Section id="houses" class="houses" rec="G-R002">
+    <div class="container">
+      <h2 class="h2 houses__title">Три будинки — три картини</h2>
+      <p class="houses__lead">Три будиночки «Причалу» — три різні розписи на стінах і три різні настрої.</p>
+      <div class="wall">
+        {houses.map((h, i) => (
+          <figure class={`wall__item wall__item--${h.n}`}>
+            <div class="wall__canvas" data-reveal="canvas" style={`--reveal-delay:${i * 120}ms`}>
+              <Image src={houseImgs[i]} alt={h.alt} width={900} height={675} widths={[450, 675, 900]} sizes="(min-width: 1024px) 60vw, 100vw" loading="lazy" class="wall__img" />
+            </div>
+            <figcaption class="wall__caption">
+              <h3 class="wall__name"><span class="wall__house">{h.name}</span>{h.title}</h3>
+              <p class="wall__text">{h.text}</p>
+              <p class="wall__meta">{houseMeta}</p>
+              <p class="wall__price"><span>від</span> {housePrice.replace("від ", "")}</p>
+              <FutureLink note={FUTURE_NOTE} class="link-future">Детальніше</FutureLink>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="houses__all"><FutureLink note={FUTURE_NOTE} class="link-future link-future--lg">Усі 10 будинків</FutureLink></p>
+    </div>
+  </Section>
+
+  <!-- 3. ROOMS -->
+  <Section id="rooms" class="rooms" rec="G-R005">
+    <div class="container">
+      <h2 class="h2" data-rec="SEO-R002">Номери Люкс</h2>
+      <p class="rooms__lead">Оренда однокімнатних та двокімнатних номерів для відпочинку з родиною, друзями чи коханою людиною.</p>
+      <div class="rooms__grid">
+        <table class="rooms__table" data-rooms>
+          <caption class="visually-hidden">Номери Люкс: місткість, кількість кімнат, площа, ціна від і особливість</caption>
+          <thead>
+            <tr><th scope="col">Номер</th><th scope="col">Гостей</th><th scope="col">Кімнат</th><th scope="col">Площа</th><th scope="col">Від</th><th scope="col">Чим особливий</th><th scope="col"><span class="visually-hidden">Сторінка номера</span></th></tr>
+          </thead>
+          <tbody>
+            {rooms.map((r, i) => (
+              <tr class:list={["room-row", { "is-active": i === 0 }]} data-room-row={i}>
+                <td class="room-row__thumb" aria-hidden="true">
+                  <Image src={roomImgs[i]} alt="" width={96} height={96} densities={[1, 2]} loading="lazy" class="room-row__thumb-img" />
+                </td>
+                <th scope="row" class="room-row__name">{r.name}</th>
+                <td class="room-row__guests" data-label="Гостей">{r.guests}</td>
+                <td class="room-row__rooms" data-label="Кімнат">{r.roomsCount}</td>
+                <td class="room-row__area" data-label="Площа">{r.area}</td>
+                <td class="room-row__price" data-label="Від">{r.price}</td>
+                <td class="room-row__note">{r.note}</td>
+                <td class="room-row__more"><FutureLink note={FUTURE_NOTE} class="link-future is-end">Детальніше<span class="visually-hidden">: {r.name}</span></FutureLink></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="rooms__photo" aria-hidden="true" data-rooms-photo>
+          {rooms.map((r, i) => (
+            <Image src={roomImgs[i]} alt="" width={900} height={675} widths={[450, 675, 900]} sizes="(min-width: 1024px) 40vw, 1px" loading="lazy" class:list={["rooms__photo-img", { "is-active": i === 0 }]} />
+          ))}
+        </div>
+      </div>
+      <div class="rooms__cta">
+        <a class="btn" href={`tel:${phones[0].tel}`}>Зателефонувати</a>
+        <p>Бронювання — за телефоном {phones[0].label} або {phones[1].label}</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. BANYA -->
+  <Section id="banya" class="banya on-dark">
+    <div class="banya__inner">
+      <figure class="banya__figure">
+        <Image src={banyaImg} alt="Інтер'єр лазні: дерев'яні лавки, стіл і басейн з розписом неба на стіні" width={1280} height={960} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy" class="banya__img" />
+      </figure>
+      <div class="banya__body">
+        <h2 class="h2">Сімейна лазня на дровах</h2>
+        <p class="banya__text">Сьогодні можна відпочити у будь-якій лазні. Але хочеться, щоб по-справжньому. Наша – із живою парою, із дубовим віником, з басейном, який подарує контраст, зі смачним чаєм після.</p>
+        <dl class="banya__stats">
+          <div><dt class="visually-hidden">Температура</dt><dd class="stat">60–100&nbsp;°C<span class="stat__cap">зробимо так, як ви звикли</span></dd></div>
+          <div><dt class="visually-hidden">Місткість</dt><dd class="stat">6–8&nbsp;осіб<span class="stat__cap">комфортно для 6, максимум 8</span></dd></div>
+        </dl>
+        <ul class="banya__list">
+          <li>Дров'яна піч — жива пара, дубовий віник</li>
+          <li>Басейн для охолодження після пару</li>
+          <li>Смачний чай після</li>
+        </ul>
+        <div class="banya__actions">
+          <a class="btn" href={`tel:${phones[0].tel}`}>Зателефонувати</a>
+          <FutureLink note={FUTURE_NOTE} class="link-future">Детальніше про лазню</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. RIVER: біля вогню і води -->
+  <Section id="river" class="river">
+    <div class="container river__grid">
+      <div class="river__head">
+        <h2 class="h2">Біля вогню і води</h2>
+        <p class="river__text">Є щось особливе в тому, як люди збираються навколо вогню. Наша альтанка простора, деревна, під дахом, щоб ніякий дощ не зіпсував ваш настрій. Великий мангал, казан, столи і лавки. Плов з димком, юшка, шашлик або просто кава вранці – тут готують все, що душа забажає.</p>
+      </div>
+      <figure class="river__fig river__fig--day">
+        <Image src={riverDay} alt="Альтанка з мангалом під дахом, квіти вздовж доріжки" width={1280} height={960} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 58vw, 100vw" loading="lazy" class="river__img" />
+      </figure>
+      <figure class="river__fig river__fig--night">
+        <Image src={riverNight} alt="Альтанка ввечері: вогонь у мангалі, підсвічена доріжка" width={960} height={1280} widths={[480, 720, 960]} sizes="(min-width: 1024px) 30vw, 70vw" loading="lazy" class="river__img" />
+      </figure>
+      <ul class="facts river__facts">
+        <li><strong>Безкоштовно для всіх гостей</strong><span>Великий мангал та казан</span></li>
+        <li><strong>Під дахом</strong><span>Столи й лавки, затишно у будь-яку погоду</span></li>
+        <li><strong>100 м до пляжу</strong><span>Десна поруч</span></li>
+        <li><strong>Рибалка з човном</strong><span>на Десні</span></li>
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 6. DETAILS -->
+  <Section id="details" class="details">
+    <div class="container details__grid">
+      <h2 class="details__title">Світло є завжди</h2>
+      <figure class="details__fig">
+        <Image src={territory} alt="Жовті хризантеми й маленький декоративний будиночок з написом «Причал»" width={960} height={1280} widths={[360, 540, 720]} sizes="(min-width: 1024px) 30vw, 60vw" loading="lazy" class="details__img" />
+      </figure>
+      <div class="details__body">
+        <p class="details__lead">Сонячна генерація: світло є завжди, незалежно від міських блекаутів і того, що відбувається за межами нас.</p>
+        <ul class="lines">
+          <li><strong>Парковка під наглядом</strong><span>Відпочиньте самі і дайте можливість це зробити своєму авто.</span></li>
+          <li><strong>Безкоштовний Wi‑Fi</strong><span>Є, але сподіваємося, що ви ним майже не користуватиметесь.</span></li>
+          <li><strong>Комфорт класу Люкс</strong><span>В кожному будиночку і кожному номері.</span></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. REVIEWS -->
+  <Section id="reviews" class="reviews">
+    <div class="container reviews__grid">
+      <div class="reviews__score">
+        <h2 class="h2 reviews__title">Що кажуть гості</h2>
+        <p class="reviews__num" aria-label="4.9 з 5">4.9</p>
+        <p class="reviews__cap">оцінка Google</p>
+      </div>
+      <div class="reviews__list">
+        {reviews.map((r, i) => (
+          <figure class={`quote quote--${i + 1}`} data-reveal style={`--reveal-delay:${i * 100}ms`}>
+            <blockquote class="quote__text"><p>{r.text}</p></blockquote>
+            <figcaption class="quote__by">{r.author}<span>, Google</span></figcaption>
+          </figure>
+        ))}
+        <p class="reviews__all"><a class="link link--lg" href={mapUrl} target="_blank" rel="noopener noreferrer">Читати всі відгуки<span class="visually-hidden"> на Google Maps (відкриється в новій вкладці)</span></a></p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. CONTACTS -->
+  <Section id="contacts" class="contacts" rec="SEO-R005">
+    <div class="container contacts__grid">
+      <div class="contacts__body">
+        <h2 class="h2">Бронювання за телефоном</h2>
+        <p class="contacts__text">Ми завжди раді гарним гостям. Зателефонуйте – і вже за кілька хвилин у вас будуть заброньовані дати, будиночок або номер і відчуття того, що ваш довгоочікуваний відпочинок вже починається.</p>
+        <p class="contacts__phones">
+          {phones.map((p) => <a class="contacts__phone" href={`tel:${p.tel}`}>{p.label}</a>)}
+        </p>
+        <ul class="contacts__list">
+          <li><span class="contacts__k">E-mail</span><a class="link" href={`mailto:${email}`}>{email}</a></li>
+          <li><span class="contacts__k">Адреса</span><span>{address}</span></li>
+          <li><span class="contacts__k">Години</span><span>{hours}</span></li>
+          <li><span class="contacts__k">Дорога</span><span>20 хв від станції метро Героїв Дніпра, 15 км від Києва</span></li>
+        </ul>
+        <p class="contacts__actions">
+          <a class="btn" href={`tel:${phones[0].tel}`}>Зателефонувати</a>
+          <a class="link link--lg" href={mapUrl} target="_blank" rel="noopener noreferrer">Маршрут на карті<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+        </p>
+      </div>
+      <figure class="contacts__fig">
+        <Image src={contactsImg} alt="Десна на заході сонця: відображення лісу у воді" width={576} height={1280} widths={[288, 432, 576]} sizes="(min-width: 1024px) 28vw, 80vw" loading="lazy" class="contacts__img" />
+      </figure>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <StickyCall />
+  <script src="../scripts/rooms.ts"></script>
+</Base>

@@ -1,0 +1,86 @@
+/* Hallmark · theme: custom · idea: "Розписаний берег: кожен будинок — своє полотно, сторінка — серія картин на світлому березі Десни" · vibe: "світло, вручну, близько, річка, тепло" · job: book · posture: light/grotesk-sans/chromatic-amber · paper #EEF2F3 · accent #F2A93B · faces Geologica + Golos Text · hero: заголовок над широким фото-полотном річки, одна кнопка дзвінка · nav: емблема, якорі, номер-кнопка — бо дзвінок і є бронювання · footer: темний короткий, адреса й соцмережі текстом */
+/* Client design tokens, source: design/concept.md (veon-concept: colors, fonts). The only token system of the page. */
+
+/* Fonts: self-hosted woff2 (OFL), cyrillic + latin subsets, font-display: swap. */
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/geologica-cyrillic-crsv-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/geologica-latin-crsv-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/golos-text-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* colour */
+  --color-bg: #EEF2F3;
+  --color-surface: #F9FBFB;
+  --color-text: #13262B;
+  --color-muted: #4B5F64;
+  --color-primary: #1B4A52;
+  --color-on-primary: #EEF2F3;
+  --color-on-primary-muted: #C5D6D8;
+  --color-accent: #F2A93B;
+  --color-accent-hover: #E39B2B;
+  --color-on-accent: #13262B;
+  --color-accent-ink: #13262B;
+  --color-line: #A9BDC1;
+  --color-line-dark: #3F6A72;
+  --color-focus: var(--color-primary);
+
+  /* type */
+  --font-display: "Geologica", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-22: 1.375rem;
+  --fs-30: 1.875rem;
+  --fs-48: clamp(2rem, 1.2rem + 3vw, 3rem);
+  --fs-h1: clamp(2.75rem, 7.2vw, 6.75rem);
+  --fs-stat: clamp(3.5rem, 2rem + 6vw, 6rem);
+
+  /* shape and motion */
+  --radius: 6px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 150ms;
+
+  /* space (4/8 scale) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px;
+  --s-24: 96px; --s-30: 120px; --s-40: 160px;
+  --space: clamp(20px, 5vw, 80px);
+  --gap: 16px;
+  --container: 1400px;
+  --header-h: 64px;
+  --sec-xl: 96px;
+  --sec-l: 72px;
+  --sec-m: 56px;
+  --btn-h: 52px;
+}
+@media (min-width: 768px) {
+  :root { --gap: 24px; --sec-xl: 160px; --sec-l: 120px; --sec-m: 96px; --header-h: 72px; }
+}

@@ -1,0 +1,16 @@
+---
+import Icons from "./Icons.astro";
+import { phones, email } from "../data/content";
+---
+<div class="sticky-call" data-sticky-call data-rec="G-R003">
+  <a class="sticky-call__btn sticky-call__btn--call" href={`tel:${phones[0].tel}`}><Icons name="phone" /> Подзвонити</a>
+  <a class="sticky-call__btn" href={`mailto:${email}`}><Icons name="mail" /> Написати</a>
+</div>
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-sticky-call]");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    bar.classList.add("is-armed");
+    new IntersectionObserver(([e]) => bar.classList.toggle("is-on", !e.isIntersecting), { threshold: 0, rootMargin: "-40% 0px 0px 0px" }).observe(hero);
+  }
+</script>

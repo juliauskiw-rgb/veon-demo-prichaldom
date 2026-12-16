@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { socials, address, FUTURE_NOTE } from "../data/content";
+import logo from "../assets/img/logo.webp";
+---
+<footer class="site-footer on-dark">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} loading="lazy" />
+      <div>
+        <p class="site-footer__name">Гостьовий дім «Причал»</p>
+        <p class="site-footer__addr">{address}</p>
+      </div>
+    </div>
+    <ul class="site-footer__socials" aria-label="Соціальні мережі">
+      {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+    </ul>
+    <ul class="site-footer__legal">
+      <li><FutureLink note={FUTURE_NOTE} class="is-above">Правила проживання</FutureLink></li>
+      <li><FutureLink note={FUTURE_NOTE} class="is-above">Політика конфіденційності</FutureLink></li>
+    </ul>
+    <p class="site-footer__copy">© 2026 Гостьовий дім «Причал»</p>
+  </div>
+</footer>

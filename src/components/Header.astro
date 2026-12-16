@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import Icons from "./Icons.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, phones, email, FUTURE_NOTE } from "../data/content";
+import logo from "../assets/img/logo.webp";
+---
+<header class="site-header" data-header>
+  <div class="site-header__bar">
+    <a class="brand" href="#top" aria-label="Гостьовий дім «Причал» — на початок сторінки">
+      <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} class="brand__logo" loading="eager" />
+      <span class="brand__name">Причал</span>
+    </a>
+
+    <nav class="menu" id="site-menu" aria-label="Розділи сторінки" data-menu>
+      <ul class="menu__list">
+        {nav.map((i) => <li><a class="menu__link" href={i.href}>{i.label}</a></li>)}
+        <li class="menu__future"><FutureLink note={FUTURE_NOTE}>Галерея</FutureLink></li>
+        <li class="menu__future"><FutureLink note={FUTURE_NOTE}>Про нас</FutureLink></li>
+        <li class="menu__future menu__lang"><FutureLink note={FUTURE_NOTE} class="is-end"><span lang="ru">ru</span></FutureLink></li>
+      </ul>
+      <div class="menu__contacts">
+        <a class="menu__phone" href={`tel:${phones[0].tel}`}>{phones[0].label}</a>
+        <a class="menu__phone" href={`tel:${phones[1].tel}`}>{phones[1].label}</a>
+        <a class="menu__mail" href={`mailto:${email}`}>{email}</a>
+      </div>
+    </nav>
+
+    <a class="btn btn--sm header__call" href={`tel:${phones[0].tel}`}>
+      <Icons name="phone" class="header__call-icon" />
+      <span class="header__call-text">{phones[0].label}</span>
+      <span class="visually-hidden header__call-sr">Зателефонувати</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <Icons name="menu" class="menu-toggle__open" />
+      <Icons name="close" class="menu-toggle__close" />
+      <span class="visually-hidden">Меню</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  if (header && toggle && menu) {
+    const inertTargets = () => Array.from(document.querySelectorAll<HTMLElement>("main, footer, .sticky-call"));
+    const setOpen = (open: boolean) => {
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      document.documentElement.classList.toggle("menu-open", open);
+      inertTargets().forEach((el) => { if (open) el.setAttribute("inert", ""); else el.removeAttribute("inert"); });
+      if (open) (menu.querySelector("a") as HTMLElement | null)?.focus();
+    };
+    toggle.addEventListener("click", () => setOpen(!header.classList.contains("is-open")));
+    menu.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && header.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+</script>
